@@ -78,7 +78,9 @@ const shelves = [
   ["Harry Potter", "Fantasy", "J.K. Rowling", "#671a28", "#f3d27a", 226, "bands", ["Sorcerer's Stone","Chamber of Secrets","Prisoner of Azkaban","Goblet of Fire","Order of the Phoenix","Half-Blood Prince","Deathly Hallows"]],
   ["Harper Hall of Pern", "Fantasy / Sci-Fi", "Anne McCaffrey", "#8a5a12", "#fff0cc", 214, "caps", ["Dragonsong","Dragonsinger"]],
   ["Artemis Fowl", "Fantasy", "Eoin Colfer", "#25252a", "#e8c25a", 216, "panel", ["Artemis Fowl","The Arctic Incident","The Eternity Code","The Opal Deception","The Lost Colony","The Time Paradox","The Atlantis Complex","The Last Guardian"]],
-  ["The Dark Elf Trilogy", "Fantasy", "R.A. Salvatore", "#35295c", "#dcd8f2", 222, "bands", ["Homeland","Exile","Sojourn"]]
+  ["The Dark Elf Trilogy", "Fantasy", "R.A. Salvatore", "#35295c", "#dcd8f2", 222, "bands", ["Homeland","Exile","Sojourn"]],
+  ["Homer's Epics", "Classic Epic", "Homer", "#7d6a4a", "#fff3d6", 238, "caps", ["The Iliad","The Odyssey"]],
+  ["The Giver", "Sci-Fi", "Lois Lowry", "#4d5f6b", "#f2f7fa", 218, "panel", ["The Giver"]]
 ];
 // Real World stays last
 const real = [
@@ -88,7 +90,7 @@ const real = [
   ["Quantum Supremacy","Michio Kaku","Science","#12616e","#e2fbff",228]
 ];
 // every series not named here is shelved under Adult
-const teen = ["Eragon", "Harry Potter", "Harper Hall of Pern", "Artemis Fowl"];
+const teen = ["Eragon", "Harry Potter", "Harper Hall of Pern", "Artemis Fowl", "The Giver"];
 const caseEl = document.getElementById("case");
 const placard = document.getElementById("placard");
 let picked;
@@ -130,9 +132,9 @@ function heading(text) {
 function seriesGroup(label, isTeen) {
   heading(label);
   shelves.filter(s => teen.includes(s[0]) === isTeen).forEach(([name, genre, author, c, fg, h, style, titles]) => shelf(name, genre, titles.map((title, i) => ({
-    title, author, c, fg, h, num: i + 1,
+    title, author, c, fg, h, num: titles.length > 1 ? i + 1 : "",
     full: name === "Harry Potter" ? "Harry Potter and the " + title : title,
-    detail: `${name}, book ${i + 1} of ${titles.length} on this shelf`
+    detail: titles.length > 1 ? `${name}, book ${i + 1} of ${titles.length} on this shelf` : genre
   })), style));
 }
 seriesGroup("Adult", false);
@@ -146,5 +148,5 @@ shelf("Nonfiction", "Science, memoir and strategy", real.map(([title, author, ge
 })), "real bands");
 const fiction = shelves.reduce((sum, s) => sum + s[7].length, 0);
 document.getElementById("count").textContent =
-  `${fiction + real.length} books: ${fiction} across ${shelves.length} fantasy and sci-fi series, ${real.length} from the real world`;
+  `${fiction + real.length} books: ${fiction} fiction, ${real.length} from the real world`;
 </script>
