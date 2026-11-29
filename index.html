@@ -45,11 +45,14 @@ section { flex: var(--n) 1 calc(var(--n) * 41px + 32px); min-width: min(100%, 23
 .spine:hover, .spine[aria-pressed="true"] { transform: translateY(-12px); box-shadow: inset 0 2px 0 rgb(255 255 255 / .22), 0 12px 14px rgb(0 0 0 / .5) }
 .spine[aria-pressed="true"] { outline: 2px solid var(--plate); outline-offset: 1px }
 .spine:focus-visible { outline: 3px solid var(--plate); outline-offset: 2px }
-h2 { margin: 0; padding: 9px 6px 11px; text-align: center; border-radius: 0 0 3px 3px;
+h2.age { flex-basis: 100%; margin: 6px 0 0; padding: 8px; background: var(--wood-lo); border-radius: 3px; color: #f1dc9c;
+  font: 800 1.35rem/1.2 var(--display); letter-spacing: .06em; box-shadow: inset 0 0 0 1px rgb(241 220 156 / .35) }
+h2.age:first-child { margin-top: 0 }
+section h2 { margin: 0; padding: 9px 6px 11px; text-align: center; border-radius: 0 0 3px 3px;
   background: linear-gradient(var(--wood-hi) 0 5px, var(--wood-lo) 5px 7px, transparent 7px), var(--wood); box-shadow: 0 5px 7px rgb(0 0 0 / .4) }
-h2 span { display: inline-block; margin-top: 4px; background: linear-gradient(160deg, #f1dc9c, var(--plate) 45%, #b8934a); color: var(--plate-ink);
+section h2 span { display: inline-block; margin-top: 4px; background: linear-gradient(160deg, #f1dc9c, var(--plate) 45%, #b8934a); color: var(--plate-ink);
   padding: 3px 12px 4px; border-radius: 2px; font: 800 .95rem/1.2 var(--display); box-shadow: 0 1px 3px rgb(0 0 0 / .5) }
-h2 small { display: block; font: 500 .75rem var(--body) }
+section h2 small { display: block; font: 500 .75rem var(--body) }
 section.real { flex-basis: 100% }
 @media (max-width: 560px) { .spine b { font-size: 11px } .panel .spine b { padding: 6px 2px } .case { padding: 8px } .books { padding-inline: 5px } }
 @media (prefers-reduced-motion: reduce) { .spine { transition: none } }
@@ -57,7 +60,7 @@ section.real { flex-basis: 100% }
 <main>
   <h1>Great Books</h1>
   <p class="sub" id="count"></p>
-  <div id="placard" aria-live="polite"><strong>Pick a book</strong><span>Tap any spine to see its title and author. The series are in no particular order.</span></div>
+  <div id="placard" aria-live="polite"><strong>Pick a book</strong><span>Tap any spine to see its title and author. Series are grouped by reader age, in no particular order.</span></div>
   <div class="case" id="case"></div>
 </main>
 <script>
@@ -68,7 +71,7 @@ const shelves = [
   ["Ender's Saga", "Sci-Fi", "Orson Scott Card", "#b04e16", "#fff1e0", 220, "panel", ["Ender's Game","Speaker for the Dead","Xenocide","Children of the Mind","Ender in Exile"]],
   ["The Expanse", "Sci-Fi", "James S. A. Corey", "#17202e", "#8fe0e8", 236, "bands", ["Leviathan Wakes","Caliban's War","Abaddon's Gate","Cibola Burn","Nemesis Games","Babylon's Ashes","Persepolis Rising","Tiamat's Wrath","Leviathan Falls"]],
   ["Eragon", "Fantasy", "Christopher Paolini", "#1f5594", "#f4e3a1", 242, "caps", ["Eragon","Eldest","Brisingr","Inheritance"]],
-  ["The Stormlight Archive", "Fantasy", "Brandon Sanderson", "#1a625f", "#e4fbf0", 248, "panel", ["The Way of Kings","Words of Radiance","Oathbringer","Rhythm of War"]],
+  ["The Stormlight Archive", "Fantasy", "Brandon Sanderson", "#1a625f", "#e4fbf0", 248, "panel", ["The Way of Kings","Words of Radiance","Oathbringer","Rhythm of War","Wind and Truth"]],
   ["Hyperion", "Fantasy / Sci-Fi", "Dan Simmons", "#573070", "#f1ddff", 224, "bands", ["Hyperion","The Fall of Hyperion"]],
   ["Xanth", "Fantasy", "Piers Anthony", "#45701f", "#fbffd9", 210, "caps", ["A Spell for Chameleon","The Source of Magic","Castle Roogna","Centaur Aisle","Ogre, Ogre","Night Mare"]],
   ["The Farseer Trilogy", "Fantasy", "Robin Hobb", "#1f422b", "#e9d99b", 234, "panel", ["Assassin's Apprentice","Royal Assassin","Assassin's Quest"]],
@@ -81,8 +84,11 @@ const shelves = [
 const real = [
   ["Sandworm","Andy Greenberg","Cybersecurity","#b86a14","#1c0f00",230],
   ["Permanent Record","Edward Snowden","Memoir","#d8d5cb","#1b1b1b",236],
-  ["The Art of War","Sun Tzu","Military Strategy","#8c1c13","#ffe9b0",218]
+  ["The Art of War","Sun Tzu","Military Strategy","#8c1c13","#ffe9b0",218],
+  ["Quantum Supremacy","Michio Kaku","Science","#12616e","#e2fbff",228]
 ];
+// every series not named here is shelved under Adult
+const teen = ["Eragon", "Harry Potter", "Harper Hall of Pern", "Artemis Fowl"];
 const caseEl = document.getElementById("case");
 const placard = document.getElementById("placard");
 let picked;
@@ -116,13 +122,27 @@ function shelf(name, genre, books, cls) {
   s.append(row, h2);
   caseEl.append(s);
 }
-shelves.forEach(([name, genre, author, c, fg, h, style, titles]) => shelf(name, genre, titles.map((title, i) => ({
-  title, author, c, fg, h, num: i + 1,
-  full: name === "Harry Potter" ? "Harry Potter and the " + title : title,
-  detail: `${name}, book ${i + 1} of ${titles.length} on this shelf`
-})), style));
-shelf("Real World", "True stories and strategy", real.map(([title, author, genre, c, fg, h]) => ({
-  title, full: title, author, c, fg, h, detail: genre, light: title === "Permanent Record" || title === "Sandworm"
+function heading(text) {
+  const h = document.createElement("h2");
+  h.className = "age"; h.textContent = text;
+  caseEl.append(h);
+}
+function seriesGroup(label, isTeen) {
+  heading(label);
+  shelves.filter(s => teen.includes(s[0]) === isTeen).forEach(([name, genre, author, c, fg, h, style, titles]) => shelf(name, genre, titles.map((title, i) => ({
+    title, author, c, fg, h, num: i + 1,
+    full: name === "Harry Potter" ? "Harry Potter and the " + title : title,
+    detail: `${name}, book ${i + 1} of ${titles.length} on this shelf`
+  })), style));
+}
+seriesGroup("Adult", false);
+seriesGroup("Teen & Young Adult", true);
+// Real World stays last
+heading("Real World");
+shelf("Nonfiction", "Science, memoir and strategy", real.map(([title, author, genre, c, fg, h]) => ({
+  title, author, c, fg, h, detail: genre,
+  full: title === "Quantum Supremacy" ? "Quantum Supremacy: How the Quantum Computer Revolution Will Change Everything" : title,
+  light: title === "Permanent Record" || title === "Sandworm"
 })), "real bands");
 const fiction = shelves.reduce((sum, s) => sum + s[7].length, 0);
 document.getElementById("count").textContent =
