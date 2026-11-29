@@ -2,51 +2,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Great Books</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;800&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700&family=Alegreya+SC:wght@500;800&family=Alegreya+Sans:wght@400;500;700&display=swap">
 <style>
 /* Layout: one wooden bookcase, a compartment per series, Real World alone on the bottom shelf */
 :root {
-  --wall: #dfe6e2; --ink: #14231f; --soft: #4b5f58; --card: #f6faf8;
-  --wood: #7a5236; --wood-hi: #a3744f; --recess: #3a281d; --plate: #d9b867; --plate-ink: #2a1d06;
-  --display: "Alegreya SC", Georgia, serif; --body: "Alegreya Sans", "Segoe UI", sans-serif;
+  --wall: #dfe6e2; --ink: #14231f; --soft: #4b5f58; --card: #f8fbf9;
+  --wood: #6e4a31; --wood-hi: #a87a52; --wood-lo: #432b1b; --recess: #33231a; --plate: #dfc072; --plate-ink: #2a1d06;
+  --display: "Alegreya SC", Georgia, serif; --serif: "Alegreya", Georgia, serif; --body: "Alegreya Sans", "Segoe UI", sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --wall: #0f1b19; --ink: #e8efe9; --soft: #9db2aa; --card: #1a2b27;
-  --wood: #5a3b27; --wood-hi: #7d573b; --recess: #1d130d; color-scheme: dark } }
+  --wood: #4f3322; --wood-hi: #8a603f; --wood-lo: #2c1b10; --recess: #1c120c; color-scheme: dark } }
 :root[data-theme="dark"] {
   --wall: #0f1b19; --ink: #e8efe9; --soft: #9db2aa; --card: #1a2b27;
-  --wood: #5a3b27; --wood-hi: #7d573b; --recess: #1d130d; color-scheme: dark }
+  --wood: #4f3322; --wood-hi: #8a603f; --wood-lo: #2c1b10; --recess: #1c120c; color-scheme: dark }
 * { box-sizing: border-box }
-body { background: var(--wall); color: var(--ink); font-family: var(--body); font-size: 16px; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--wall); z-index: 10 }
-main { max-width: 1120px; margin: 0 auto; padding-block: 32px 48px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
-h1 { font: 800 clamp(2.2rem, 7vw, 4rem)/1 var(--display); margin: 0; text-align: center }
+body { margin: 0; background: var(--wall); color: var(--ink); font-family: var(--body); font-size: 16px }
+main { max-width: 1120px; margin: 0 auto; padding: 32px 16px 56px }
+h1 { font: 800 clamp(2.4rem, 7vw, 4.2rem)/1 var(--display); margin: 0; text-align: center; letter-spacing: .02em }
 .sub { text-align: center; color: var(--soft); margin: 8px 0 20px }
-#placard { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--card);
-  border: 2px solid var(--plate); border-radius: 4px; padding: 10px 16px; margin: 0 auto 20px; max-width: 560px;
-  text-align: center; min-height: 72px }
-#placard strong { display: block; font: 800 1.25rem/1.2 var(--display) }
+#placard { position: sticky; top: 8px; z-index: 5; background: var(--card); border: 1px solid var(--plate); outline: 3px solid var(--card);
+  box-shadow: 0 8px 22px rgb(0 0 0 / .25); border-radius: 3px; padding: 10px 16px; margin: 0 auto 24px; max-width: 540px; min-height: 70px; text-align: center }
+#placard strong { display: block; font: 800 1.3rem/1.2 var(--display) }
 #placard span { color: var(--soft) }
-.case { display: flex; flex-wrap: wrap; gap: 12px; background: var(--wood); padding: 12px; border: 2px solid var(--wood-hi); border-radius: 6px }
-section { flex: var(--n) 1 calc(var(--n) * 46px + 24px); min-width: min(100%, 230px); max-width: 100%;
-  display: flex; flex-direction: column; background: var(--recess) }
-.books { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 2px; padding: 22px 8px 0; min-height: 270px }
-.spine { flex: 1 1 0; min-width: 0; max-width: 46px; height: var(--h); display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-  padding: 18px 0 8px; border: 0; border-radius: 3px 3px 0 0; cursor: pointer; color: var(--fg); font-family: var(--body);
-  background: linear-gradient(90deg, rgb(0 0 0 / .35), transparent 25%, rgb(255 255 255 / .14) 55%, rgb(0 0 0 / .3)),
-    linear-gradient(transparent 8px, var(--fg) 8px 10px, transparent 10px calc(100% - 28px), var(--fg) calc(100% - 28px) calc(100% - 27px), transparent 0),
-    var(--c);
-  transition: transform .18s }
-.spine b { writing-mode: vertical-rl; font-weight: 700; font-size: clamp(11px, 1.5vw, 13px); line-height: 1; white-space: nowrap; overflow: hidden; max-height: calc(100% - 28px) }
-.spine i { font: 800 12px var(--display) }
-.spine:hover, .spine[aria-pressed="true"] { transform: translateY(-12px) }
+.case { display: flex; flex-wrap: wrap; gap: 10px; padding: 14px; border-radius: 8px 8px 3px 3px;
+  background: repeating-linear-gradient(92deg, transparent 0 7px, rgb(0 0 0 / .07) 7px 9px, transparent 9px 17px, rgb(255 255 255 / .04) 17px 18px), var(--wood);
+  border: 3px solid var(--wood-lo); border-top: 12px solid var(--wood-hi); box-shadow: 0 20px 44px rgb(0 0 0 / .35) }
+section { flex: var(--n) 1 calc(var(--n) * 41px + 32px); min-width: min(100%, 232px); max-width: 100%; display: flex; flex-direction: column }
+.books { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 1px; min-height: 268px; padding: 20px 8px 0;
+  background: linear-gradient(rgb(0 0 0 / .6), transparent 45%), var(--recess); box-shadow: inset 0 0 18px rgb(0 0 0 / .55) }
+.spine { position: relative; flex: 0 1 40px; min-width: 0; height: var(--h); display: flex; align-items: center; justify-content: center;
+  padding: 16px 0 34px; border: 0; border-radius: 5px 5px 1px 1px; cursor: pointer; color: var(--fg);
+  background: linear-gradient(90deg, rgb(0 0 0 / .45), rgb(0 0 0 / .05) 22%, rgb(255 255 255 / .17) 46%, rgb(0 0 0 / .04) 72%, rgb(0 0 0 / .4)), var(--c);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / .22), 2px 0 5px rgb(0 0 0 / .35); transition: transform .18s, box-shadow .18s }
+.spine::before { content: ""; position: absolute; inset: 9px 0 27px; border-block: 3px double var(--fg); opacity: .65; pointer-events: none }
+.caps .spine::before { inset: 0; border: 0; opacity: .8; border-radius: inherit;
+  background: linear-gradient(rgb(0 0 0 / .32) 0 12px, var(--fg) 12px 14px, transparent 14px calc(100% - 29px), var(--fg) calc(100% - 29px) calc(100% - 27px), rgb(0 0 0 / .32) calc(100% - 27px)) }
+.spine b { position: relative; writing-mode: vertical-rl; max-height: 100%; overflow: hidden; white-space: nowrap; font: 700 13px/1 var(--serif); text-shadow: 0 1px 1px rgb(0 0 0 / .35) }
+.panel .spine b { background: rgb(0 0 0 / .3); border: 1px solid var(--fg); border-radius: 2px; padding: 8px 4px }
+.light b { text-shadow: none }
+.spine i { position: absolute; inset: auto 0 6px; font: 800 12px var(--display) }
+.spine:hover, .spine[aria-pressed="true"] { transform: translateY(-12px); box-shadow: inset 0 2px 0 rgb(255 255 255 / .22), 0 12px 14px rgb(0 0 0 / .5) }
+.spine[aria-pressed="true"] { outline: 2px solid var(--plate); outline-offset: 1px }
 .spine:focus-visible { outline: 3px solid var(--plate); outline-offset: 2px }
-h2 { margin: 0; background: var(--wood-hi); border-top: 5px solid var(--wood); padding: 8px; text-align: center }
-h2 span { display: inline-block; background: var(--plate); color: var(--plate-ink); padding: 3px 12px; border-radius: 2px; font: 800 .95rem/1.25 var(--display) }
+h2 { margin: 0; padding: 9px 6px 11px; text-align: center; border-radius: 0 0 3px 3px;
+  background: linear-gradient(var(--wood-hi) 0 5px, var(--wood-lo) 5px 7px, transparent 7px), var(--wood); box-shadow: 0 5px 7px rgb(0 0 0 / .4) }
+h2 span { display: inline-block; margin-top: 4px; background: linear-gradient(160deg, #f1dc9c, var(--plate) 45%, #b8934a); color: var(--plate-ink);
+  padding: 3px 12px 4px; border-radius: 2px; font: 800 .95rem/1.2 var(--display); box-shadow: 0 1px 3px rgb(0 0 0 / .5) }
 h2 small { display: block; font: 500 .75rem var(--body) }
 section.real { flex-basis: 100% }
+@media (max-width: 560px) { .spine b { font-size: 11px } .panel .spine b { padding: 6px 2px } .case { padding: 8px } .books { padding-inline: 5px } }
 @media (prefers-reduced-motion: reduce) { .spine { transition: none } }
 </style>
 <main>
@@ -56,40 +61,43 @@ section.real { flex-basis: 100% }
   <div class="case" id="case"></div>
 </main>
 <script>
-// [series, genre, author, spine colour, lettering colour, titles]
+// [series, genre, author, spine colour, lettering colour, spine height, binding style, titles]
 const shelves = [
-  ["Mistborn", "Fantasy", "Brandon Sanderson", "#4a5058", "#e6e9ee", ["The Final Empire","The Well of Ascension","The Hero of Ages"]],
-  ["John Carter of Mars", "Fantasy", "Edgar Rice Burroughs", "#a3392a", "#ffe3c2", ["A Princess of Mars","The Gods of Mars","The Warlord of Mars","Thuvia, Maid of Mars","The Chessmen of Mars","The Mastermind of Mars","A Fighting Man of Mars","Swords of Mars","Synthetic Men of Mars","Llana of Gathol","John Carter of Mars"]],
-  ["Ender's Saga", "Sci-Fi", "Orson Scott Card", "#1f4e79", "#d5ecff", ["Ender's Game","Speaker for the Dead","Xenocide","Children of the Mind","Ender in Exile"]],
-  ["The Expanse", "Sci-Fi", "James S. A. Corey", "#17202e", "#8fe0e8", ["Leviathan Wakes","Caliban's War","Abaddon's Gate","Cibola Burn","Nemesis Games","Babylon's Ashes","Persepolis Rising","Tiamat's Wrath","Leviathan Falls"]],
-  ["Eragon", "Fantasy", "Christopher Paolini", "#235c9c", "#f4e3a1", ["Eragon","Eldest","Brisingr","Inheritance"]],
-  ["The Stormlight Archive", "Fantasy", "Brandon Sanderson", "#1d6a66", "#e4fbf0", ["The Way of Kings","Words of Radiance","Oathbringer","Rhythm of War"]],
-  ["Hyperion", "Fantasy / Sci-Fi", "Dan Simmons", "#5b3470", "#f1ddff", ["Hyperion","The Fall of Hyperion"]],
-  ["Xanth", "Fantasy", "Piers Anthony", "#4f7a2c", "#fbffd9", ["A Spell for Chameleon","The Source of Magic","Castle Roogna","Centaur Aisle","Ogre, Ogre","Night Mare"]],
-  ["The Farseer Trilogy", "Fantasy", "Robin Hobb", "#23472f", "#e9d99b", ["Assassin's Apprentice","Royal Assassin","Assassin's Quest"]],
-  ["Harry Potter", "Fantasy", "J.K. Rowling", "#6e1f2c", "#f3d27a", ["Sorcerer's Stone","Chamber of Secrets","Prisoner of Azkaban","Goblet of Fire","Order of the Phoenix","Half-Blood Prince","Deathly Hallows"]]
+  ["Mistborn", "Fantasy", "Brandon Sanderson", "#4a5058", "#e6e9ee", 228, "bands", ["The Final Empire","The Well of Ascension","The Hero of Ages"]],
+  ["John Carter of Mars", "Fantasy", "Edgar Rice Burroughs", "#9c3526", "#ffe3c2", 232, "caps", ["A Princess of Mars","The Gods of Mars","The Warlord of Mars","Thuvia, Maid of Mars","The Chessmen of Mars","The Mastermind of Mars","A Fighting Man of Mars","Swords of Mars","Synthetic Men of Mars","Llana of Gathol","John Carter of Mars"]],
+  ["Ender's Saga", "Sci-Fi", "Orson Scott Card", "#b04e16", "#fff1e0", 220, "panel", ["Ender's Game","Speaker for the Dead","Xenocide","Children of the Mind","Ender in Exile"]],
+  ["The Expanse", "Sci-Fi", "James S. A. Corey", "#17202e", "#8fe0e8", 236, "bands", ["Leviathan Wakes","Caliban's War","Abaddon's Gate","Cibola Burn","Nemesis Games","Babylon's Ashes","Persepolis Rising","Tiamat's Wrath","Leviathan Falls"]],
+  ["Eragon", "Fantasy", "Christopher Paolini", "#1f5594", "#f4e3a1", 242, "caps", ["Eragon","Eldest","Brisingr","Inheritance"]],
+  ["The Stormlight Archive", "Fantasy", "Brandon Sanderson", "#1a625f", "#e4fbf0", 248, "panel", ["The Way of Kings","Words of Radiance","Oathbringer","Rhythm of War"]],
+  ["Hyperion", "Fantasy / Sci-Fi", "Dan Simmons", "#573070", "#f1ddff", 224, "bands", ["Hyperion","The Fall of Hyperion"]],
+  ["Xanth", "Fantasy", "Piers Anthony", "#45701f", "#fbffd9", 210, "caps", ["A Spell for Chameleon","The Source of Magic","Castle Roogna","Centaur Aisle","Ogre, Ogre","Night Mare"]],
+  ["The Farseer Trilogy", "Fantasy", "Robin Hobb", "#1f422b", "#e9d99b", 234, "panel", ["Assassin's Apprentice","Royal Assassin","Assassin's Quest"]],
+  ["Harry Potter", "Fantasy", "J.K. Rowling", "#671a28", "#f3d27a", 226, "bands", ["Sorcerer's Stone","Chamber of Secrets","Prisoner of Azkaban","Goblet of Fire","Order of the Phoenix","Half-Blood Prince","Deathly Hallows"]],
+  ["Harper Hall of Pern", "Fantasy / Sci-Fi", "Anne McCaffrey", "#8a5a12", "#fff0cc", 214, "caps", ["Dragonsong","Dragonsinger"]],
+  ["Artemis Fowl", "Fantasy", "Eoin Colfer", "#25252a", "#e8c25a", 216, "panel", ["Artemis Fowl","The Arctic Incident","The Eternity Code","The Opal Deception","The Lost Colony","The Time Paradox","The Atlantis Complex","The Last Guardian"]],
+  ["The Dark Elf Trilogy", "Fantasy", "R.A. Salvatore", "#35295c", "#dcd8f2", 222, "bands", ["Homeland","Exile","Sojourn"]]
 ];
 // Real World stays last
 const real = [
-  ["Sandworm","Andy Greenberg","Cybersecurity","#b86a14","#1c0f00"],
-  ["Permanent Record","Edward Snowden","Memoir","#d8d5cb","#1b1b1b"],
-  ["The Art of War","Sun Tzu","Military Strategy","#8c1c13","#ffe9b0"]
+  ["Sandworm","Andy Greenberg","Cybersecurity","#b86a14","#1c0f00",230],
+  ["Permanent Record","Edward Snowden","Memoir","#d8d5cb","#1b1b1b",236],
+  ["The Art of War","Sun Tzu","Military Strategy","#8c1c13","#ffe9b0",218]
 ];
 const caseEl = document.getElementById("case");
 const placard = document.getElementById("placard");
 let picked;
 function shelf(name, genre, books, cls) {
   const s = document.createElement("section");
-  s.className = cls || "";
+  s.className = cls;
   s.style.setProperty("--n", books.length);
   const row = document.createElement("div");
   row.className = "books";
   books.forEach((bk, i) => {
     const b = document.createElement("button");
-    b.type = "button"; b.className = "spine"; b.id = (name + "-" + i).replace(/\W+/g, "-");
+    b.type = "button"; b.className = bk.light ? "spine light" : "spine"; b.id = (name + "-" + i).replace(/\W+/g, "-");
     b.setAttribute("aria-pressed", "false");
     b.setAttribute("aria-label", bk.full + " by " + bk.author);
-    b.style.cssText = `--c:${bk.c};--fg:${bk.fg};--h:${208 + (bk.title.length * 7 + i * 13) % 34}px`;
+    b.style.cssText = `--c:${bk.c};--fg:${bk.fg};--h:${bk.h}px`;
     const t = document.createElement("b"); t.textContent = bk.title;
     const n = document.createElement("i"); n.textContent = bk.num || "";
     b.append(t, n);
@@ -108,13 +116,15 @@ function shelf(name, genre, books, cls) {
   s.append(row, h2);
   caseEl.append(s);
 }
-shelves.forEach(([name, genre, author, c, fg, titles]) => shelf(name, genre, titles.map((title, i) => ({
-  title, author, c, fg, num: i + 1,
+shelves.forEach(([name, genre, author, c, fg, h, style, titles]) => shelf(name, genre, titles.map((title, i) => ({
+  title, author, c, fg, h, num: i + 1,
   full: name === "Harry Potter" ? "Harry Potter and the " + title : title,
   detail: `${name}, book ${i + 1} of ${titles.length} on this shelf`
-}))));
-shelf("Real World", "True stories and strategy", real.map(([title, author, genre, c, fg]) => ({ title, full: title, author, c, fg, detail: genre })), "real");
-const fiction = shelves.reduce((sum, s) => sum + s[5].length, 0);
+})), style));
+shelf("Real World", "True stories and strategy", real.map(([title, author, genre, c, fg, h]) => ({
+  title, full: title, author, c, fg, h, detail: genre, light: title === "Permanent Record" || title === "Sandworm"
+})), "real bands");
+const fiction = shelves.reduce((sum, s) => sum + s[7].length, 0);
 document.getElementById("count").textContent =
   `${fiction + real.length} books: ${fiction} across ${shelves.length} fantasy and sci-fi series, ${real.length} from the real world`;
 </script>
