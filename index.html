@@ -22,7 +22,9 @@ main { max-width: 1120px; margin: 0 auto; padding: 32px 16px 56px }
 h1 { font: 800 clamp(2.4rem, 7vw, 4.2rem)/1 var(--display); margin: 0; text-align: center; letter-spacing: .02em }
 .sub { text-align: center; color: var(--soft); margin: 8px 0 20px }
 #placard { position: sticky; top: 8px; z-index: 5; background: var(--card); border: 1px solid var(--plate); outline: 3px solid var(--card);
-  box-shadow: 0 8px 22px rgb(0 0 0 / .25); border-radius: 3px; padding: 10px 16px; margin: 0 auto 24px; max-width: 540px; min-height: 70px; text-align: center }
+  box-shadow: 0 8px 22px rgb(0 0 0 / .25); border-radius: 3px; padding: 10px 16px; margin: 0 auto 24px; max-width: 640px; min-height: 134px; text-align: center;
+  display: flex; flex-direction: column; justify-content: center }
+#placard p { margin: 8px 0 0; font-size: .95rem; line-height: 1.35 }
 #placard strong { display: block; font: 800 1.3rem/1.2 var(--display) }
 #placard span { color: var(--soft) }
 .case { display: flex; flex-wrap: wrap; gap: 10px; padding: 14px; border-radius: 8px 8px 3px 3px;
@@ -54,13 +56,13 @@ section h2 span { display: inline-block; margin-top: 4px; background: linear-gra
   padding: 3px 12px 4px; border-radius: 2px; font: 800 .95rem/1.2 var(--display); box-shadow: 0 1px 3px rgb(0 0 0 / .5) }
 section h2 small { display: block; font: 500 .75rem var(--body) }
 section.real { flex-basis: 100% }
-@media (max-width: 560px) { .spine b { font-size: 11px } .panel .spine b { padding: 6px 2px } .case { padding: 8px } .books { padding-inline: 5px } }
+@media (max-width: 560px) { #placard { min-height: 178px } #placard strong { font-size: 1.15rem } #placard span { font-size: .85rem } #placard p { font-size: .85rem } .spine b { font-size: 11px } .panel .spine b { padding: 6px 2px } .case { padding: 8px } .books { padding-inline: 5px } }
 @media (prefers-reduced-motion: reduce) { .spine { transition: none } }
 </style>
 <main>
   <h1>Great Books</h1>
   <p class="sub" id="count"></p>
-  <div id="placard" aria-live="polite"><strong>Pick a book</strong><span>Tap any spine to see its title and author. Series are grouped by reader age, in no particular order.</span></div>
+  <div id="placard" aria-live="polite"><strong>Pick a book</strong><span>Tap any spine to see its title, author and series summary. Thicker spines mean longer books, based on estimated page counts.</span></div>
   <div class="case" id="case"></div>
 </main>
 <script>
@@ -91,13 +93,54 @@ const real = [
 ];
 // every series not named here is shelved under Adult
 const teen = ["Eragon", "Harry Potter", "Harper Hall of Pern", "Artemis Fowl", "The Giver"];
+// Rough print-edition page counts, one per book; they differ between editions and set the spine widths
+const pages = {
+  "Mistborn": [540, 590, 570],
+  "John Carter of Mars": [220, 260, 210, 190, 260, 220, 270, 240, 230, 220, 210],
+  "Ender's Saga": [320, 420, 590, 370, 380],
+  "The Expanse": [560, 600, 540, 580, 540, 540, 560, 530, 530],
+  "The Stormlight Archive": [1010, 1090, 1240, 1230, 1330],
+  "Hyperion": [480, 520],
+  "Xanth": [340, 330, 330, 300, 310, 300],
+  "The Farseer Trilogy": [440, 680, 750],
+  "The Dark Elf Trilogy": [310, 310, 300],
+  "Homer's Epics": [680, 540],
+  "Eragon": [500, 680, 750, 860],
+  "Harry Potter": [310, 340, 440, 730, 870, 650, 760],
+  "Harper Hall of Pern": [200, 260],
+  "Artemis Fowl": [280, 280, 330, 340, 390, 400, 360, 330],
+  "The Giver": [230],
+  "Nonfiction": [350, 340, 110, 340]
+};
+// one spoiler-light summary per shelf, shown for every book on it
+const summaries = {
+  "Mistborn": "In an ash-covered empire ruled for a thousand years by the Lord Ruler, a street thief named Vin discovers she can burn metals for magical powers and joins a crew plotting his overthrow.",
+  "John Carter of Mars": "A Civil War veteran is mysteriously carried to Mars, called Barsoom by its people, and fights his way across a dying world of warring nations. Later books also follow his family and other heroes.",
+  "Ender's Saga": "Child genius Ender Wiggin is trained to fight an alien threat. His story then reaches far into the future as he wrestles with what it means to understand another species.",
+  "The Expanse": "Humanity has settled the solar system, and Earth, Mars and the Belt are close to war. James Holden and his crew are drawn into a discovery that changes everything.",
+  "The Stormlight Archive": "On the storm-battered world of Roshar, a soldier turned slave, a young scholar and a haunted highprince are caught up in the return of ancient powers.",
+  "Hyperion": "As interstellar war looms, seven pilgrims travel to the world of Hyperion to face the mysterious Shrike, sharing their stories along the way.",
+  "Xanth": "In the pun-filled land of Xanth, where people have their own magic talents, quests bring humor, danger and very strange creatures.",
+  "The Farseer Trilogy": "Fitz, a royal bastard, is secretly trained as the king's assassin while raiders attack the Six Duchies and court intrigue closes in around him.",
+  "The Dark Elf Trilogy": "Drizzt Do'Urden is born into the cruel underground society of the drow. He rejects its ways and searches for a place where he belongs.",
+  "Homer's Epics": "Two ancient Greek epics: the Iliad tells of the anger of Achilles during the Trojan War, and the Odyssey follows Odysseus on his long journey home.",
+  "Eragon": "A farm boy finds a dragon egg, becomes a Dragon Rider and is drawn into the fight against a tyrant king.",
+  "Harry Potter": "An orphan learns on his eleventh birthday that he is a wizard. At Hogwarts he finds friends and faces the dark wizard who killed his parents.",
+  "Harper Hall of Pern": "On the planet Pern, a gifted girl named Menolly is forbidden to make music until her talent and a group of fire lizards open a new path for her.",
+  "Artemis Fowl": "A twelve-year-old criminal mastermind uncovers a hidden, high-tech fairy world and sets out to profit from it, with dangerous results.",
+  "The Giver": "In a tightly controlled community, twelve-year-old Jonas is chosen to receive its memories and learns what his world has given up.",
+  "Nonfiction": "Real-world reading on cyberwar, whistleblowing, military strategy and quantum computing."
+};
 const caseEl = document.getElementById("case");
 const placard = document.getElementById("placard");
 let picked;
 function shelf(name, genre, books, cls) {
+  if (pages[name].length !== books.length) throw new Error("page counts out of step: " + name);
+  const widths = pages[name].map(p => Math.round(18 + p * .036));
   const s = document.createElement("section");
   s.className = cls;
   s.style.setProperty("--n", books.length);
+  s.style.flexBasis = widths.reduce((sum, w) => sum + w + 1, 32) + "px";
   const row = document.createElement("div");
   row.className = "books";
   books.forEach((bk, i) => {
@@ -105,7 +148,7 @@ function shelf(name, genre, books, cls) {
     b.type = "button"; b.className = bk.light ? "spine light" : "spine"; b.id = (name + "-" + i).replace(/\W+/g, "-");
     b.setAttribute("aria-pressed", "false");
     b.setAttribute("aria-label", bk.full + " by " + bk.author);
-    b.style.cssText = `--c:${bk.c};--fg:${bk.fg};--h:${bk.h}px`;
+    b.style.cssText = `--c:${bk.c};--fg:${bk.fg};--h:${bk.h}px;flex-basis:${widths[i]}px`;
     const t = document.createElement("b"); t.textContent = bk.title;
     const n = document.createElement("i"); n.textContent = bk.num || "";
     b.append(t, n);
@@ -113,8 +156,9 @@ function shelf(name, genre, books, cls) {
       if (picked) picked.setAttribute("aria-pressed", "false");
       picked = b; b.setAttribute("aria-pressed", "true");
       const h = document.createElement("strong"); h.textContent = bk.full;
-      const d = document.createElement("span"); d.textContent = bk.author + " · " + bk.detail;
-      placard.replaceChildren(h, d);
+      const d = document.createElement("span"); d.textContent = `${bk.author} · ${bk.detail} · about ${pages[name][i]} pages`;
+      const about = document.createElement("p"); about.textContent = summaries[name];
+      placard.replaceChildren(h, d, about);
     });
     row.append(b);
   });
