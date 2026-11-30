@@ -114,31 +114,124 @@ const pages = {
   "The Giver": [230],
   "Nonfiction": [350, 340, 110, 340]
 };
-// one spoiler-light summary per shelf, shown for every book on it
+// one spoiler-light summary per book, in the same order as its pages; shown when its spine is clicked
 const summaries = {
-  "Mistborn": "In an ash-covered empire ruled for a thousand years by the Lord Ruler, a street thief named Vin discovers she can burn metals for magical powers and joins a crew plotting his overthrow.",
-  "John Carter of Mars": "A Civil War veteran is mysteriously carried to Mars, called Barsoom by its people, and fights his way across a dying world of warring nations. Later books also follow his family and other heroes.",
-  "Ender's Saga": "Child genius Ender Wiggin is trained to fight an alien threat. His story then reaches far into the future as he wrestles with what it means to understand another species.",
-  "The Expanse": "Humanity has settled the solar system, and Earth, Mars and the Belt are close to war. James Holden and his crew are drawn into a discovery that changes everything.",
-  "The Stormlight Archive": "On the storm-battered world of Roshar, a soldier turned slave, a young scholar and a haunted highprince are caught up in the return of ancient powers.",
-  "Hyperion": "As interstellar war looms, seven pilgrims travel to the world of Hyperion to face the mysterious Shrike, sharing their stories along the way.",
-  "Dead Space: Martyr": "A prequel to the Dead Space games. Scientist Michael Altman uncovers a mysterious alien artifact, setting in motion the events behind the Church of Unitology and the horrors to come.",
-  "Xanth": "In the pun-filled land of Xanth, where people have their own magic talents, quests bring humor, danger and very strange creatures.",
-  "The Farseer Trilogy": "Fitz, a royal bastard, is secretly trained as the king's assassin while raiders attack the Six Duchies and court intrigue closes in around him.",
-  "The Dark Elf Trilogy": "Drizzt Do'Urden is born into the cruel underground society of the drow. He rejects its ways and searches for a place where he belongs.",
-  "Homer's Epics": "Two ancient Greek epics: the Iliad tells of the anger of Achilles during the Trojan War, and the Odyssey follows Odysseus on his long journey home.",
-  "Eragon": "A farm boy finds a dragon egg, becomes a Dragon Rider and is drawn into the fight against a tyrant king.",
-  "Harry Potter": "An orphan learns on his eleventh birthday that he is a wizard. At Hogwarts he finds friends and faces the dark wizard who killed his parents.",
-  "Harper Hall of Pern": "On the planet Pern, a gifted girl named Menolly is forbidden to make music until her talent and a group of fire lizards open a new path for her.",
-  "Artemis Fowl": "A twelve-year-old criminal mastermind uncovers a hidden, high-tech fairy world and sets out to profit from it, with dangerous results.",
-  "The Giver": "In a tightly controlled community, twelve-year-old Jonas is chosen to receive its memories and learns what his world has given up.",
-  "Nonfiction": "Real-world reading on cyberwar, whistleblowing, military strategy and quantum computing."
+  "Mistborn": [
+    "Vin, a street thief in an ash-choked empire, learns she is a Mistborn who can burn metals for power, and joins a crew plotting to topple the immortal Lord Ruler.",
+    "With the Lord Ruler gone, Vin and Elend struggle to hold the city of Luthadel against rival armies while hunting for the power hidden in the Well of Ascension.",
+    "As ash falls thicker and the mists turn deadly, Vin and Elend race to uncover what threatens the world and how to stop it."
+  ],
+  "John Carter of Mars": [
+    "Civil War veteran John Carter is mysteriously carried to Mars, where he joins the green Tharks and falls in love with the princess Dejah Thoris.",
+    "Carter journeys to the Valley Dor and the Temple of Issus, and uncovers the lie behind Barsoom's most sacred religion.",
+    "Carter fights across the frozen north of Mars to rescue Dejah Thoris and unite the quarreling nations of Barsoom.",
+    "Carter's son Carthoris sets out to rescue Thuvia, a Martian maiden, as old rivalries between Barsoom's cities flare up again.",
+    "Carter's daughter Tara of Helium is swept far from home and into the strange world of the Kaldanes and their deadly game of living chess.",
+    "Ulysses Paxton, a soldier from Earth, is carried to Mars, where he falls under the influence of the brilliant, ruthless surgeon Ras Thavas.",
+    "Tan Hadron of Hastor sets out to rescue the woman he loves after she is kidnapped, and his search takes him across the dangers of Barsoom.",
+    "Carter confronts a guild of assassins threatening Barsoom, and the trail leads him far beyond the usual lands of Mars.",
+    "Ras Thavas's laboratory of artificial men gets out of control, and Vor Daj and Carter are drawn in to put things right.",
+    "A set of linked adventures featuring Llana of Gathol, the daughter of Gahan of Gathol, with John Carter and others joining her.",
+    "A short collection of late Barsoom tales, including Carter's strange encounters beyond Mars, closing out the series."
+  ],
+  "Ender's Saga": [
+    "Ender Wiggin, a gifted young boy, is sent to Battle School and trained to lead humanity's fleet against an insectlike alien enemy.",
+    "Thousands of years later, Ender travels as a Speaker for the Dead to a distant colony, where an alien species is at the heart of a murder mystery.",
+    "On the colony world of Lusitania, a deadly virus and a fleet bound for the planet force Ender and his allies to face an impossible choice.",
+    "Ender and his companions race to save the people, the aliens and the mind that has become part of their lives from destruction.",
+    "After the war, Ender leaves Earth to govern a new colony, and his voyage tests who he has become."
+  ],
+  "The Expanse": [
+    "A missing heiress and a derelict ship lead detective Miller and James Holden to a conspiracy that could start a war between Earth, Mars and the Belt.",
+    "On Ganymede, a father searches for his kidnapped daughter while a Martian marine uncovers a deadly threat, and Holden is pulled into a growing conflict.",
+    "A vast alien structure appears beyond Uranus's orbit, and ships from across the system converge on it with very different intentions.",
+    "Colonists and corporate scientists clash over an alien world, and Holden is sent to keep the peace.",
+    "As the crew of the Rocinante splits up to handle crises, a disaster strikes Earth and the whole system is thrown into danger.",
+    "Marco Inaros and the Free Navy wage war on the inner planets, and Holden's crew works to build a coalition to stop him.",
+    "Decades later, a new power rises with technology no one else has, and the crew finds itself on the wrong side of the empire.",
+    "Under imperial rule, a resistance forms across the system while Holden and his friends face the consequences of an uneasy peace.",
+    "The final book: the crew confronts the threat behind the alien gates and what it will cost humanity to survive."
+  ],
+  "Eragon": [
+    "A farm boy finds a mysterious stone that hatches into a dragon, becoming a Dragon Rider and a target of the tyrant King Galbatorix.",
+    "Eragon trains with the elves while his cousin Roran faces the Empire's wrath, and old secrets begin to come to light.",
+    "Eragon and Saphira fight with the rebel Varden, and Roran takes on an impossible rescue mission of his own.",
+    "The final book: Eragon and Saphira lead the Varden in the last battle against Galbatorix."
+  ],
+  "The Stormlight Archive": [
+    "On the storm-swept world of Roshar, a slave named Kaladin, a scholar named Shallan and a haunted highprince named Dalinar are drawn into the war that will decide its fate.",
+    "As the war on the Shattered Plains grinds on, Shallan travels in search of answers and Kaladin struggles to hold onto his oaths.",
+    "Dalinar tries to unite the nations of Roshar against a new storm and an enemy from the past while Kaladin and Shallan face their own hidden pasts.",
+    "As the Fused spread across Roshar, Navani works to understand the enemy while Kaladin and Venli face their own struggles.",
+    "The fifth book brings the first arc of the series toward its close as the final conflict with Odium comes to Roshar."
+  ],
+  "Hyperion": [
+    "Seven pilgrims travel to the Time Tombs on the world of Hyperion, each telling the story that brought them to face the Shrike.",
+    "The war with the Ousters breaks over the Hegemony while the secrets behind the Shrike and the Time Tombs come to light."
+  ],
+  "Dead Space: Martyr": [
+    "A prequel to the Dead Space games. Scientist Michael Altman uncovers a mysterious alien artifact, setting in motion the events behind the Church of Unitology and the horrors to come."
+  ],
+  "Xanth": [
+    "In the magical land of Xanth, where everyone has a talent, Bink must discover his own or be exiled.",
+    "Bink sets out to find the source of Xanth's magic, and a series of strange encounters and puns follows.",
+    "Dor travels into Xanth's past to help save it, with plenty of puns and peril on the way.",
+    "A young prince's quest across Xanth brings more puns, creatures and perils.",
+    "Smash the ogre and the wily Tandy set out on a quest across Xanth, full of puns and strange creatures.",
+    "Imbri, a night mare who delivers dreams, takes human form and sets out to find her place beside a prince."
+  ],
+  "The Farseer Trilogy": [
+    "Fitz, a royal bastard, is raised at Buckkeep and secretly trained as the king's assassin while raiders attack the Six Duchies.",
+    "Fitz becomes King-in-Waiting Verity's right hand as Prince Regal's schemes tighten around the court, and the raids worsen.",
+    "Fitz and the wolf Nighteyes set out to find Verity, who has gone in search of the Elderlings and the fate of the Six Duchies."
+  ],
+  "Harry Potter": [
+    "An orphan learns on his eleventh birthday that he is a wizard. At Hogwarts he finds friends and faces the dark wizard who killed his parents.",
+    "Students are being petrified at Hogwarts, and Harry and his friends try to find the monster of the Chamber of Secrets.",
+    "Sirius Black has escaped from Azkaban and is thought to be after Harry, who learns more about his parents and their betrayal.",
+    "Harry is mysteriously entered into the dangerous Triwizard Tournament, and a dark wizard returns.",
+    "The Ministry denies Voldemort's return while Harry forms Dumbledore's Army to prepare students against him.",
+    "Dumbledore shows Harry memories of Voldemort's past while Harry becomes curious about a book belonging to the Half-Blood Prince.",
+    "Harry, Ron and Hermione leave Hogwarts to hunt Voldemort's Horcruxes, and the story leads to the final battle."
+  ],
+  "Harper Hall of Pern": [
+    "On the world of Pern, Menolly is forbidden to make music by her family, runs away and finds an unexpected companion in a group of fire lizards.",
+    "Menolly goes to the Harper Hall to study music, where talent, rivalry and her fire lizards shape her new life."
+  ],
+  "Artemis Fowl": [
+    "Twelve-year-old criminal mastermind Artemis Fowl kidnaps a fairy to fund his schemes, and discovers a hidden, high-tech fairy world.",
+    "Artemis, searching for his missing father in Russia, ends up in a strange alliance with the fairies against a goblin uprising.",
+    "Artemis's newest invention is stolen by a ruthless American businessman, and he must outwit him with the fairies' help.",
+    "The pixie Opal Koboi escapes and plots her revenge, and Artemis and Holly are in her way.",
+    "Artemis tries to help a demon, and in doing so crosses paths with a new young genius.",
+    "Artemis must travel through time to save someone dear to him, and an old enemy may be involved.",
+    "Artemis's mind starts to unravel, putting him and everyone around him in danger as an old enemy returns.",
+    "In the final book, Artemis, Holly and their friends face the world's destruction as Opal Koboi makes her last move."
+  ],
+  "The Dark Elf Trilogy": [
+    "Drizzt Do'Urden is born into the cruel drow city of Menzoberranzan and begins to question its ways.",
+    "Drizzt leaves his city and survives alone in the Underdark, battling monsters and his own doubts.",
+    "Drizzt reaches the surface world, where he is mistrusted and hunted for his heritage, and begins to find a place to belong."
+  ],
+  "Homer's Epics": [
+    "In the last year of the Trojan War, a quarrel between Achilles and Agamemnon sets off tragedy on both sides.",
+    "After the fall of Troy, Odysseus spends ten years struggling to get home to Ithaca while his family waits."
+  ],
+  "The Giver": [
+    "In a tightly controlled community, twelve-year-old Jonas is chosen to receive its memories and learns what his world has given up."
+  ],
+  "Nonfiction": [
+    "Andy Greenberg follows the Russian hackers known as Sandworm, whose cyberattacks hit Ukraine and spread across the world.",
+    "Edward Snowden tells the story of his life and career in intelligence, and why he exposed a mass surveillance program.",
+    "A classic treatise on strategy and conflict, attributed to the ancient Chinese general Sun Tzu.",
+    "Michio Kaku explains how quantum computers work and how they could change science, medicine and security."
+  ]
 };
 const caseEl = document.getElementById("case");
 const placard = document.getElementById("placard");
 let picked;
 function shelf(name, genre, books, cls) {
-  if (pages[name].length !== books.length) throw new Error("page counts out of step: " + name);
+  if (pages[name].length !== books.length || summaries[name].length !== books.length) throw new Error("page counts out of step: " + name);
   const widths = pages[name].map(p => Math.round(18 + p * .036));
   const s = document.createElement("section");
   s.className = cls;
@@ -160,7 +253,7 @@ function shelf(name, genre, books, cls) {
       picked = b; b.setAttribute("aria-pressed", "true");
       const h = document.createElement("strong"); h.textContent = bk.full;
       const d = document.createElement("span"); d.textContent = `${bk.author} · ${bk.detail} · about ${pages[name][i]} pages`;
-      const about = document.createElement("p"); about.textContent = summaries[name];
+      const about = document.createElement("p"); about.textContent = summaries[name][i];
       placard.replaceChildren(h, d, about);
     });
     row.append(b);
