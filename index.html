@@ -8,7 +8,7 @@
 :root {
   --wall: #dfe6e2; --ink: #14231f; --soft: #4b5f58; --card: #f8fbf9;
   --wood: #6e4a31; --wood-hi: #a87a52; --wood-lo: #432b1b; --recess: #33231a; --plate: #dfc072; --plate-ink: #2a1d06;
-  --pot: #6d8594; --leaf: #5fa070; --ceramic: #e8ecec; --petal: #e58a9c; --flame: #f0a04b;
+  --brass: #c9a24f; --sea1: #7fb0cf; --sea2: #2f5f84; --land: #86c28d; --pot: #6d8594; --leaf: #5fa070; --ceramic: #e8ecec; --petal: #e58a9c; --flame: #f0a04b;
   --display: "Alegreya SC", Georgia, serif; --serif: "Alegreya", Georgia, serif; --body: "Alegreya Sans", "Segoe UI", sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
@@ -58,6 +58,12 @@ section h2 span { display: inline-block; margin-top: 4px; background: linear-gra
 section h2 small { display: block; font: 500 .75rem var(--body) }
 section.real { flex-basis: 100% }
 .deco { flex: 0 0 auto; display: flex; align-items: flex-end; margin-right: 8px }
+.deco.left { margin-right: auto }
+.deco.right { margin-left: auto; margin-right: 0 }
+.deco[data-k="tall"] svg { height: 150px }
+.deco[data-k="globe"] svg { height: 150px }
+@media (max-width: 520px) { .deco[data-k="globe"] svg { height: 118px } }
+@media (min-width: 700px) { section.real .books { padding-inline: 6% } }
 .deco svg { height: 130px; width: auto; display: block; overflow: visible }
 .deco[data-k="vase"] svg { height: 120px }
 .deco[data-k="candle"] svg { height: 92px }
@@ -266,6 +272,11 @@ const DECO = [
   '<svg viewBox="0 0 44 50" aria-hidden="true"><rect x="2" y="42" width="40" height="7" rx="1" fill="var(--pot)"/><rect x="5" y="35" width="34" height="7" rx="1" fill="var(--ceramic)"/><rect x="16" y="16" width="12" height="19" fill="var(--ceramic)"/><circle class="glow" cx="22" cy="11" r="15" fill="var(--flame)" opacity=".2"/><path class="flame" d="M22 6c3 3 3 7 0 9-3-2-3-6 0-9z" fill="var(--flame)"/></svg>',
   '<svg viewBox="0 0 40 66" aria-hidden="true"><path d="M13 36h14l-2 28H15z" fill="var(--ceramic)"/><path d="M20 36V14M20 36c-4-8-8-14-12-18M20 36c4-8 8-12 12-16" stroke="var(--leaf)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="20" cy="10" r="6" fill="var(--petal)"/><circle cx="8" cy="15" r="5" fill="var(--petal)" opacity=".85"/><circle cx="32" cy="17" r="5" fill="var(--petal)" opacity=".9"/><circle cx="20" cy="10" r="2" fill="var(--flame)"/></svg>'
 ];
+const SIDE = {
+  tall: '<svg viewBox="0 0 50 100" aria-hidden="true"><rect x="10" y="68" width="30" height="6" rx="1" fill="var(--pot)"/><path d="M13 74h24l-3 24H16z" fill="var(--pot)"/><path d="M25 70C20 50 18 30 22 6c6 22 8 42 3 64z" fill="var(--leaf)"/><path d="M25 70C32 52 36 36 34 16c-8 16-12 34-9 54z" fill="var(--leaf)" opacity=".85"/><path d="M25 70C14 58 8 44 6 28c8 12 14 26 19 42z" fill="var(--leaf)" opacity=".9"/><path d="M25 70c8-10 14-20 18-34-10 8-16 20-18 34z" fill="var(--leaf)" opacity=".75"/></svg>',
+  globe: '<svg viewBox="0 0 80 96" aria-hidden="true"><defs><radialGradient id="sea" cx=".35" cy=".3" r=".85"><stop offset="0" style="stop-color:var(--sea1)"/><stop offset="1" style="stop-color:var(--sea2)"/></radialGradient><clipPath id="orb"><circle cx="40" cy="38" r="30"/></clipPath></defs><path d="M22 91h36l-4-7H26z" fill="var(--brass)"/><rect x="37" y="70" width="6" height="15" fill="var(--brass)"/><circle cx="40" cy="38" r="30" fill="url(#sea)"/><g clip-path="url(#orb)"><g transform="rotate(-16 40 38)"><path d="M18 20c5-4 11-3 13 2 1 4-3 6-4 10 3 3 7 8 5 14-3 5-9 3-10-3-1-6-6-10-8-16-1-4 1-6 4-7z" fill="var(--land)"/><path d="M46 16c5-3 11 0 13 5 1 4-2 6-1 10 1 5-1 9-4 15-3 5-9 4-9-1 0-5 4-8 2-13-2-6-3-12-1-16z" fill="var(--land)" opacity=".92"/><path d="M60 24c4-1 8 2 7 6-1 3-5 4-8 2-2-2-2-6 1-8zM34 52c4-1 8 1 8 4s-4 5-8 3-3-6 0-7z" fill="var(--land)" opacity=".85"/><g fill="none" stroke="#fff" stroke-opacity=".28" stroke-width=".7"><ellipse cx="40" cy="38" rx="30" ry="9"/><ellipse cx="40" cy="38" rx="30" ry="20"/><ellipse cx="40" cy="38" rx="11" ry="30"/><ellipse cx="40" cy="38" rx="22" ry="30"/><path d="M40 8v60"/></g></g><ellipse cx="30" cy="25" rx="11" ry="7" fill="#fff" opacity=".22" transform="rotate(-30 30 25)"/></g><circle cx="40" cy="38" r="30" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="1"/><path d="M10 38a30 30 0 0 0 30 30" fill="none" stroke="var(--brass)" stroke-width="3" stroke-linecap="round" transform="rotate(8 40 38)"/><path d="M40 8a30 30 0 0 1 30 30" fill="none" stroke="var(--brass)" stroke-width="3" stroke-linecap="round" transform="rotate(8 40 38)"/><circle cx="40" cy="7" r="2.6" fill="var(--brass)"/></svg>'
+};
+function sideDeco(kind, side) { const d = document.createElement("div"); d.className = "deco " + side; d.dataset.k = kind; d.innerHTML = SIDE[kind]; return d; }
 let decoN = 0;
 const caseEl = document.getElementById("case");
 const placard = document.getElementById("placard");
@@ -300,6 +311,7 @@ function shelf(name, genre, books, cls) {
     });
     row.append(b);
   });
+  if (cls.includes("real")) { row.prepend(sideDeco("tall", "left")); row.append(sideDeco("globe", "right")); }
   const h2 = document.createElement("h2");
   const plate = document.createElement("span"); plate.textContent = name;
   const g = document.createElement("small"); g.textContent = genre; plate.append(g); h2.append(plate);
