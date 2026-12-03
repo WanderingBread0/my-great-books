@@ -8,6 +8,7 @@
 :root {
   --wall: #dfe6e2; --ink: #14231f; --soft: #4b5f58; --card: #f8fbf9;
   --wood: #6e4a31; --wood-hi: #a87a52; --wood-lo: #432b1b; --recess: #33231a; --plate: #dfc072; --plate-ink: #2a1d06;
+  --pot: #6d8594; --leaf: #5fa070; --ceramic: #e8ecec; --petal: #e58a9c; --flame: #f0a04b;
   --display: "Alegreya SC", Georgia, serif; --serif: "Alegreya", Georgia, serif; --body: "Alegreya Sans", "Segoe UI", sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
@@ -56,6 +57,23 @@ section h2 span { display: inline-block; margin-top: 4px; background: linear-gra
   padding: 3px 12px 4px; border-radius: 2px; font: 800 .95rem/1.2 var(--display); box-shadow: 0 1px 3px rgb(0 0 0 / .5) }
 section h2 small { display: block; font: 500 .75rem var(--body) }
 section.real { flex-basis: 100% }
+.deco { flex: 0 0 auto; display: flex; align-items: flex-end; margin-right: 8px }
+.deco svg { height: 92px; width: auto; display: block; overflow: visible }
+.deco[data-k="vase"] svg { height: 86px }
+.deco[data-k="candle"] svg { height: 62px }
+.flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker 2.6s ease-in-out infinite }
+.glow { animation: glow 2.6s ease-in-out infinite }
+@keyframes flicker {
+  0%, 100% { transform: scale(1, 1) rotate(0deg); opacity: 1 }
+  18% { transform: scale(.92, 1.08) rotate(-3deg); opacity: .92 }
+  37% { transform: scale(1.05, .93) rotate(2deg); opacity: 1 }
+  58% { transform: scale(.94, 1.1) rotate(3deg); opacity: .88 }
+  80% { transform: scale(1.03, .96) rotate(-2deg); opacity: .97 }
+}
+@keyframes glow { 0%, 100% { opacity: .2 } 25% { opacity: .12 } 55% { opacity: .26 } 80% { opacity: .15 } }
+@media (prefers-reduced-motion: reduce) { .flame, .glow { animation: none } }
+@media (max-width: 560px) { #placard { min-height: 178px } #placard strong { font-size: 1.15rem } #placard span { font-size: .85rem } #placard p { font-size: .85rem } .spine b { font-size: 11px } .panel .spine b { padding: 6px 2px } .case { padding: 8px } .books { padding-inline: 5px } }
+@media (prefers-reduced-motion: reduce) { .spine { transition: none } }
 @media (max-width: 560px) { #placard { min-height: 178px } #placard strong { font-size: 1.15rem } #placard span { font-size: .85rem } #placard p { font-size: .85rem } .spine b { font-size: 11px } .panel .spine b { padding: 6px 2px } .case { padding: 8px } .books { padding-inline: 5px } }
 @media (prefers-reduced-motion: reduce) { .spine { transition: none } }
 </style>
@@ -242,6 +260,13 @@ const summaries = {
     "Michio Kaku explains how quantum computers work and how they could change science, medicine and security."
   ]
 };
+const DECO = [
+  '<svg viewBox="0 0 40 60" aria-hidden="true"><path d="M14 40h12l-2 18H16z" fill="var(--pot)"/><path d="M20 40c-8-4-12-12-10-22 6 4 10 12 10 22z" fill="var(--leaf)"/><path d="M20 40c0-12 3-20 10-26 2 10-2 20-10 26z" fill="var(--leaf)" opacity=".85"/><path d="M20 40c-2-8 0-14 2-20 4 6 2 14-2 20z" fill="var(--leaf)" opacity=".7"/></svg>',
+  '<svg viewBox="0 0 40 70" aria-hidden="true"><path d="M16 22h8l-1 5c8 6 9 18 5 30-1 5-2 9-3 12H15c-1-3-2-7-3-12-4-12-3-24 5-30z" fill="var(--ceramic)"/><path d="M20 22c0-9-1-14-5-20M20 22c1-8 4-14 9-18" stroke="var(--leaf)" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+  '<svg viewBox="0 0 44 50" aria-hidden="true"><rect x="2" y="42" width="40" height="7" rx="1" fill="var(--pot)"/><rect x="5" y="35" width="34" height="7" rx="1" fill="var(--ceramic)"/><rect x="16" y="16" width="12" height="19" fill="var(--ceramic)"/><circle class="glow" cx="22" cy="11" r="15" fill="var(--flame)" opacity=".2"/><path class="flame" d="M22 6c3 3 3 7 0 9-3-2-3-6 0-9z" fill="var(--flame)"/></svg>',
+  '<svg viewBox="0 0 40 66" aria-hidden="true"><path d="M13 36h14l-2 28H15z" fill="var(--ceramic)"/><path d="M20 36V14M20 36c-4-8-8-14-12-18M20 36c4-8 8-12 12-16" stroke="var(--leaf)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="20" cy="10" r="6" fill="var(--petal)"/><circle cx="8" cy="15" r="5" fill="var(--petal)" opacity=".85"/><circle cx="32" cy="17" r="5" fill="var(--petal)" opacity=".9"/><circle cx="20" cy="10" r="2" fill="var(--flame)"/></svg>'
+];
+let decoN = 0;
 const caseEl = document.getElementById("case");
 const placard = document.getElementById("placard");
 let picked;
@@ -251,9 +276,11 @@ function shelf(name, genre, books, cls) {
   const s = document.createElement("section");
   s.className = cls;
   s.style.setProperty("--n", books.length);
-  s.style.flexBasis = widths.reduce((sum, w) => sum + w + 1, 32) + "px";
+  const hasDeco = books.length <= 2;
+  s.style.flexBasis = widths.reduce((sum, w) => sum + w + 1, 32 + (hasDeco ? 66 : 0)) + "px";
   const row = document.createElement("div");
   row.className = "books";
+  if (hasDeco) { const d = document.createElement("div"); d.className = "deco"; d.dataset.k = ["plant", "vase", "candle", "flowers"][decoN % 4]; d.innerHTML = DECO[decoN++ % DECO.length]; row.append(d); }
   books.forEach((bk, i) => {
     const b = document.createElement("button");
     b.type = "button"; b.className = bk.light ? "spine light" : "spine"; b.id = (name + "-" + i).replace(/\W+/g, "-");
