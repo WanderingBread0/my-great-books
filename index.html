@@ -58,9 +58,9 @@ section h2 span { display: inline-block; margin-top: 4px; background: linear-gra
 section h2 small { display: block; font: 500 .75rem var(--body) }
 section.real { flex-basis: 100% }
 .deco { flex: 0 0 auto; display: flex; align-items: flex-end; margin-right: 8px }
-.deco svg { height: 92px; width: auto; display: block; overflow: visible }
-.deco[data-k="vase"] svg { height: 86px }
-.deco[data-k="candle"] svg { height: 62px }
+.deco svg { height: 130px; width: auto; display: block; overflow: visible }
+.deco[data-k="vase"] svg { height: 120px }
+.deco[data-k="candle"] svg { height: 92px }
 .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker 2.6s ease-in-out infinite }
 .glow { animation: glow 2.6s ease-in-out infinite }
 @keyframes flicker {
@@ -276,8 +276,8 @@ function shelf(name, genre, books, cls) {
   const s = document.createElement("section");
   s.className = cls;
   s.style.setProperty("--n", books.length);
-  const hasDeco = books.length <= 2;
-  s.style.flexBasis = widths.reduce((sum, w) => sum + w + 1, 32 + (hasDeco ? 66 : 0)) + "px";
+  const hasDeco = books.length <= 3;
+  s.style.flexBasis = widths.reduce((sum, w) => sum + w + 1, 32 + (hasDeco ? 92 : 0)) + "px";
   const row = document.createElement("div");
   row.className = "books";
   if (hasDeco) { const d = document.createElement("div"); d.className = "deco"; d.dataset.k = ["plant", "vase", "candle", "flowers"][decoN % 4]; d.innerHTML = DECO[decoN++ % DECO.length]; row.append(d); }
