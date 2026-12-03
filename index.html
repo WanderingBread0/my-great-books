@@ -287,11 +287,11 @@ function shelf(name, genre, books, cls) {
   const s = document.createElement("section");
   s.className = cls;
   s.style.setProperty("--n", books.length);
-  const hasDeco = books.length <= 3;
+  const hasDeco = books.length <= 3 && !["1984", "Homer's Epics"].includes(name);
   s.style.flexBasis = widths.reduce((sum, w) => sum + w + 1, 32 + (hasDeco ? 92 : 0)) + "px";
   const row = document.createElement("div");
   row.className = "books";
-  if (hasDeco) { const d = document.createElement("div"); d.className = "deco"; d.dataset.k = ["plant", "vase", "candle", "flowers"][decoN % 4]; d.innerHTML = DECO[decoN++ % DECO.length]; row.append(d); }
+  if (hasDeco) { const d = document.createElement("div"); d.className = "deco"; d.dataset.k = ["plant", "vase", "candle", "flowers"][decoN % 4]; d.innerHTML = DECO[decoN++ % DECO.length]; row.append(d); } else if (books.length <= 3) decoN++;
   books.forEach((bk, i) => {
     const b = document.createElement("button");
     b.type = "button"; b.className = bk.light ? "spine light" : "spine"; b.id = (name + "-" + i).replace(/\W+/g, "-");
