@@ -132,7 +132,8 @@ const shelves = [
   ["Artemis Fowl", "Fantasy", "Eoin Colfer", "#25252a", "#e8c25a", 216, "panel", ["Artemis Fowl","The Arctic Incident","The Eternity Code","The Opal Deception","The Lost Colony","The Time Paradox","The Atlantis Complex","The Last Guardian"]],
   ["The Dark Elf Trilogy", "Fantasy", "R.A. Salvatore", "#35295c", "#dcd8f2", 222, "bands", ["Homeland","Exile","Sojourn"]],
   ["Homer's Epics", "Classic Epic", "Homer", "#7d6a4a", "#fff3d6", 238, "caps", ["The Iliad","The Odyssey"]],
-  ["The Giver", "Sci-Fi", "Lois Lowry", "#4d5f6b", "#f2f7fa", 218, "panel", ["The Giver"]]
+  ["The Giver", "Sci-Fi", "Lois Lowry", "#4d5f6b", "#f2f7fa", 218, "panel", ["The Giver"]],
+  ["Virtual War", "Sci-Fi", "Gloria Skurzynski", "#1d3a52", "#9ff0ff", 212, "bands", ["Virtual War"]]
 ];
 // Real World stays last
 const real = [
@@ -142,7 +143,7 @@ const real = [
   ["Quantum Supremacy","Michio Kaku","Science","#12616e","#e2fbff",228]
 ];
 // every series not named here is shelved under Adult
-const teen = ["Eragon", "Harry Potter", "Harper Hall of Pern", "Artemis Fowl", "The Giver"];
+const teen = ["Eragon", "Harry Potter", "Harper Hall of Pern", "Artemis Fowl", "The Giver", "Virtual War"];
 // Rough print-edition page counts, one per book; they differ between editions and set the spine widths
 const pages = {
   "Mistborn": [540, 590, 570],
@@ -164,6 +165,7 @@ const pages = {
   "Harper Hall of Pern": [200, 260],
   "Artemis Fowl": [280, 280, 330, 340, 390, 400, 360, 330],
   "The Giver": [230],
+  "Virtual War": [160],
   "Nonfiction": [350, 340, 110, 340]
 };
 // one spoiler-light summary per book, in the same order as its pages; shown when its spine is clicked
@@ -280,6 +282,9 @@ const summaries = {
   ],
   "The Giver": [
     "In a tightly controlled community, twelve-year-old Jonas is chosen to receive its memories and learns what his world has given up."
+  ],
+  "Virtual War": [
+    "In a future where nations settle their conflicts with virtual wars fought by genetically engineered teen champions, fifteen-year-old Corgan must face a real enemy on the virtual battlefield."
   ],
   "Nonfiction": [
     "Andy Greenberg follows the Russian hackers known as Sandworm, whose cyberattacks hit Ukraine and spread across the world.",
