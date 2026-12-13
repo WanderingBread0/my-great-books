@@ -6,21 +6,43 @@
 <style>
 /* Layout: one wooden bookcase, a compartment per series, Real World alone on the bottom shelf */
 :root {
-  --wall: #dfe6e2; --ink: #14231f; --soft: #4b5f58; --card: #f8fbf9;
-  --wood: #6e4a31; --wood-hi: #a87a52; --wood-lo: #432b1b; --recess: #33231a; --plate: #dfc072; --plate-ink: #2a1d06;
+  --wall: #1a1816; --ink: #f6efe2; --soft: #e0d6c5; --card: #1c1816;
+  --wood: #4f3322; --wood-hi: #8a603f; --wood-lo: #2c1b10; --recess: #1c120c; --plate: #dfc072; --plate-ink: #2a1d06;
   --brass: #c9a24f; --sea1: #7fb0cf; --sea2: #2f5f84; --land: #86c28d; --pot: #6d8594; --leaf: #5fa070; --ceramic: #e8ecec; --petal: #e58a9c; --flame: #f0a04b;
   --display: "Alegreya SC", Georgia, serif; --serif: "Alegreya", Georgia, serif; --body: "Alegreya Sans", "Segoe UI", sans-serif;
+  color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --wall: #0f1b19; --ink: #e8efe9; --soft: #9db2aa; --card: #1a2b27;
-  --wood: #4f3322; --wood-hi: #8a603f; --wood-lo: #2c1b10; --recess: #1c120c; color-scheme: dark } }
-:root[data-theme="dark"] {
-  --wall: #0f1b19; --ink: #e8efe9; --soft: #9db2aa; --card: #1a2b27;
-  --wood: #4f3322; --wood-hi: #8a603f; --wood-lo: #2c1b10; --recess: #1c120c; color-scheme: dark }
 * { box-sizing: border-box }
 body { margin: 0; background: var(--wall); color: var(--ink); font-family: var(--body); font-size: 16px }
 main { max-width: 1120px; margin: 0 auto; padding: 32px 16px 56px }
-h1 { font: 800 clamp(2.4rem, 7vw, 4.2rem)/1 var(--display); margin: 0; text-align: center; letter-spacing: .02em }
+body::before { content: ""; position: fixed; inset: 0; z-index: -2; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27480%27%20height%3D%27272%27%3E%3Crect%20width%3D%27480%27%20height%3D%27272%27%20fill%3D%27%231a1816%27/%3E%3Crect%20x%3D%2759%27%20y%3D%273%27%20width%3D%27122%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2877%2C74%2C70%29%27/%3E%3Crect%20x%3D%27-421%27%20y%3D%273%27%20width%3D%27122%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2877%2C74%2C70%29%27/%3E%3Crect%20x%3D%27187%27%20y%3D%273%27%20width%3D%27106%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2871%2C68%2C64%29%27/%3E%3Crect%20x%3D%27-293%27%20y%3D%273%27%20width%3D%27106%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2871%2C68%2C64%29%27/%3E%3Crect%20x%3D%27299%27%20y%3D%273%27%20width%3D%2790%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2850%2C47%2C43%29%27/%3E%3Crect%20x%3D%27-181%27%20y%3D%273%27%20width%3D%2790%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2850%2C47%2C43%29%27/%3E%3Crect%20x%3D%27395%27%20y%3D%273%27%20width%3D%27138%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2860%2C57%2C53%29%27/%3E%3Crect%20x%3D%27-85%27%20y%3D%273%27%20width%3D%27138%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2860%2C57%2C53%29%27/%3E%3Crect%20x%3D%2764%27%20y%3D%2771%27%20width%3D%27138%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2867%2C64%2C60%29%27/%3E%3Crect%20x%3D%27-416%27%20y%3D%2771%27%20width%3D%27138%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2867%2C64%2C60%29%27/%3E%3Crect%20x%3D%27208%27%20y%3D%2771%27%20width%3D%27122%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2869%2C66%2C62%29%27/%3E%3Crect%20x%3D%27-272%27%20y%3D%2771%27%20width%3D%27122%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2869%2C66%2C62%29%27/%3E%3Crect%20x%3D%27336%27%20y%3D%2771%27%20width%3D%2790%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2872%2C69%2C65%29%27/%3E%3Crect%20x%3D%27-144%27%20y%3D%2771%27%20width%3D%2790%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2872%2C69%2C65%29%27/%3E%3Crect%20x%3D%27432%27%20y%3D%2771%27%20width%3D%27106%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2851%2C48%2C44%29%27/%3E%3Crect%20x%3D%27-48%27%20y%3D%2771%27%20width%3D%27106%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2851%2C48%2C44%29%27/%3E%3Crect%20x%3D%2748%27%20y%3D%27139%27%20width%3D%27106%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2855%2C52%2C48%29%27/%3E%3Crect%20x%3D%27-432%27%20y%3D%27139%27%20width%3D%27106%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2855%2C52%2C48%29%27/%3E%3Crect%20x%3D%27160%27%20y%3D%27139%27%20width%3D%27122%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2855%2C52%2C48%29%27/%3E%3Crect%20x%3D%27-320%27%20y%3D%27139%27%20width%3D%27122%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2855%2C52%2C48%29%27/%3E%3Crect%20x%3D%27288%27%20y%3D%27139%27%20width%3D%27138%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2857%2C54%2C50%29%27/%3E%3Crect%20x%3D%27-192%27%20y%3D%27139%27%20width%3D%27138%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2857%2C54%2C50%29%27/%3E%3Crect%20x%3D%27432%27%20y%3D%27139%27%20width%3D%2790%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2851%2C48%2C44%29%27/%3E%3Crect%20x%3D%27-48%27%20y%3D%27139%27%20width%3D%2790%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2851%2C48%2C44%29%27/%3E%3Crect%20x%3D%2714%27%20y%3D%27207%27%20width%3D%27106%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2875%2C72%2C68%29%27/%3E%3Crect%20x%3D%27-466%27%20y%3D%27207%27%20width%3D%27106%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2875%2C72%2C68%29%27/%3E%3Crect%20x%3D%27126%27%20y%3D%27207%27%20width%3D%27122%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2873%2C70%2C66%29%27/%3E%3Crect%20x%3D%27-354%27%20y%3D%27207%27%20width%3D%27122%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2873%2C70%2C66%29%27/%3E%3Crect%20x%3D%27254%27%20y%3D%27207%27%20width%3D%2790%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2878%2C75%2C71%29%27/%3E%3Crect%20x%3D%27-226%27%20y%3D%27207%27%20width%3D%2790%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2878%2C75%2C71%29%27/%3E%3Crect%20x%3D%27350%27%20y%3D%27207%27%20width%3D%27138%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2853%2C50%2C46%29%27/%3E%3Crect%20x%3D%27-130%27%20y%3D%27207%27%20width%3D%27138%27%20height%3D%2762%27%20rx%3D%277%27%20fill%3D%27rgb%2853%2C50%2C46%29%27/%3E%3C/svg%3E") }
+body::after { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(ellipse at 50% 40%, transparent 30%, rgb(0 0 0 / .7)) }
+.hero { display: flex; align-items: center; justify-content: center; gap: clamp(10px, 5vw, 60px) }
+.sub { text-shadow: 0 1px 6px #000 }
+.torch { display: block; flex: none; width: 58px; height: 130px; overflow: visible; pointer-events: none }
+.side-torch { display: none; position: fixed; top: 34vh; width: 80px; height: 180px }
+.side-torch.l { left: calc((100% - 1120px) / 4 - 40px) }
+.side-torch.r { right: calc((100% - 1120px) / 4 - 40px) }
+@media (min-width: 1320px) { .side-torch { display: block } }
+.torch * { transform-box: fill-box }
+.halo { transform-origin: center; animation: halo 1.9s ease-in-out infinite }
+.outer { transform-origin: 50% 100%; animation: sway 1.1s ease-in-out infinite }
+.inner { transform-origin: 50% 100%; animation: sway .7s ease-in-out infinite reverse }
+.ember { animation: rise 2.2s linear infinite; opacity: 0 }
+.ember + .ember { animation-delay: .8s; animation-duration: 2.7s }
+.ember + .ember + .ember { animation-delay: 1.5s }
+.r .halo, .r .outer, .r .inner, .torch.r .ember { animation-delay: -.45s }
+@keyframes sway {
+  0%, 100% { transform: scale(1, 1) skewX(0deg) }
+  25% { transform: scale(.88, 1.14) skewX(-7deg) }
+  50% { transform: scale(1.08, .9) skewX(3deg) }
+  75% { transform: scale(.93, 1.1) skewX(7deg) }
+}
+@keyframes halo { 0%, 100% { opacity: .9; transform: scale(1) } 30% { opacity: .65; transform: scale(.92) } 60% { opacity: 1; transform: scale(1.07) } }
+@keyframes rise { 0% { opacity: 0; transform: translate(0, 0) } 15% { opacity: 1 } 100% { opacity: 0; transform: translate(9px, -62px) } }
+@media (prefers-reduced-motion: reduce) { .torch * { animation: none } }
+@media (max-width: 560px) { .torch { width: 34px; height: 76px } }
+h1 { font: 800 clamp(2.4rem, 7vw, 4.2rem)/1 var(--display); margin: 0; text-align: center; letter-spacing: .02em; text-shadow: 0 3px 18px #000 }
 .sub { text-align: center; color: var(--soft); margin: 8px 0 20px }
 #placard { position: sticky; top: 8px; z-index: 5; background: var(--card); border: 1px solid var(--plate); outline: 3px solid var(--card);
   box-shadow: 0 8px 22px rgb(0 0 0 / .25); border-radius: 3px; padding: 10px 16px; margin: 0 auto 24px; max-width: 640px; min-height: 134px; text-align: center;
@@ -84,7 +106,7 @@ section.real { flex-basis: 100% }
 @media (prefers-reduced-motion: reduce) { .spine { transition: none } }
 </style>
 <main>
-  <h1>Great Books</h1>
+  <header class="hero" id="hero"><h1>Great Books</h1></header>
   <p class="sub" id="count"></p>
   <div id="placard" aria-live="polite"><strong>Pick a book</strong><span>Tap any spine to see its title, author and series summary. Thicker spines mean longer books, based on estimated page counts.</span></div>
   <div class="case" id="case"></div>
@@ -278,6 +300,23 @@ const SIDE = {
 };
 function sideDeco(kind, side) { const d = document.createElement("div"); d.className = "deco " + side; d.dataset.k = kind; d.innerHTML = SIDE[kind]; return d; }
 let decoN = 0;
+// wall torches: two beside the title, two more in the side margins on wide screens
+function torch(cls, id) {
+  const holder = document.createElement("div");
+  holder.innerHTML = `<svg class="torch ${cls}" viewBox="0 0 60 134" aria-hidden="true">
+    <defs><radialGradient id="${id}"><stop offset="0" stop-color="#ff9a33" stop-opacity=".6"/><stop offset="1" stop-color="#ff7a18" stop-opacity="0"/></radialGradient></defs>
+    <circle class="halo" cx="30" cy="42" r="88" fill="url(#${id})"/>
+    <path d="M22 70h16l-5 62h-6z" fill="#4a2e1a"/><path d="M18 66h24l-3 10H21z" fill="#3a3a3e"/><rect x="17" y="96" width="26" height="7" rx="2" fill="#2a2a2e"/>
+    <path class="outer" d="M30 6C54 34 50 62 31 68C8 64 7 38 22 24C23 39 33 32 30 6Z" fill="#ff7d14"/>
+    <path class="inner" d="M30 34C42 48 40 64 30 66C19 63 19 50 30 34Z" fill="#ffd966"/>
+    <circle class="ember" cx="24" cy="30" r="1.8" fill="#ffc25c"/><circle class="ember" cx="34" cy="24" r="1.4" fill="#ffb03a"/><circle class="ember" cx="30" cy="36" r="1.2" fill="#ffe08a"/>
+  </svg>`;
+  return holder.firstElementChild;
+}
+const hero = document.getElementById("hero");
+hero.prepend(torch("l", "glow1"));
+hero.append(torch("r", "glow2"));
+document.body.append(torch("side-torch l", "glow3"), torch("side-torch r", "glow4"));
 const caseEl = document.getElementById("case");
 const placard = document.getElementById("placard");
 let picked;
